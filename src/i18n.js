@@ -101,9 +101,9 @@ i18n
                 translation: {
                     nav: {
                         home: '홈',
-                        works: '작품',
+                        works: 'Project',
                         saidaa: '사이다',
-                        zeroSaidaa: '제로-사이다',
+                        zeroSaidaa: '제로사이다',
                         news: '뉴스',
                         contact: '문의'
                     },

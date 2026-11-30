@@ -1,27 +1,53 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from '@/lib/routerCompat';
-import { PROJECTS } from '@/lib/projectsData';
+import { cn } from '@/lib/utils';
+import works from '@/lib/openWorks.json';
+
+const filters = ['전체', '공모', '건축', '실내건축'];
 
 const WorksReal = () => {
+    const [filter, setFilter] = useState('전체');
+    const visible = filter === '전체' ? works : works.filter((work) => work.category === filter);
+
     return (
         <div className="container mx-auto pt-4 pb-8">
+            <div className="mb-12 flex justify-end gap-6 text-sm tracking-wide">
+                {filters.map((name) => (
+                    <button
+                        key={name}
+                        type="button"
+                        onClick={() => setFilter(name)}
+                        className={cn(
+                            'whitespace-nowrap transition-colors hover:text-foreground',
+                            filter === name
+                                ? 'font-bold text-foreground underline decoration-2 underline-offset-4'
+                                : 'text-muted-foreground'
+                        )}
+                    >
+                        {name}
+                    </button>
+                ))}
+            </div>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
-                {PROJECTS.map((project) => (
-                    <Link to={`/works/${project.id}`} key={project.id} className="block">
+                {visible.map((project) => {
+                    const card = (
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.4 }}
-                            className="group cursor-pointer"
+                            className={cn('group', project.href && 'cursor-pointer')}
                         >
                             <div className="relative aspect-[4/3] overflow-hidden bg-white">
                                 <img
-                                    src={project.thumbnail}
+                                    src={project.image}
                                     alt={project.title}
-                                    className="h-full w-full object-cover transition-opacity duration-500 group-hover:opacity-0"
+                                    className={cn(
+                                        'h-full w-full object-cover',
+                                        project.hoverImage && 'transition-opacity duration-500 group-hover:opacity-0'
+                                    )}
                                 />
                                 {project.hoverImage && (
                                     <img
@@ -35,8 +61,18 @@ const WorksReal = () => {
                                 {project.title}
                             </h3>
                         </motion.div>
-                    </Link>
-                ))}
+                    );
+
+                    if (!project.href) {
+                        return <div key={project.id}>{card}</div>;
+                    }
+
+                    return (
+                        <Link to={project.href} key={project.id} className="block">
+                            {card}
+                        </Link>
+                    );
+                })}
             </div>
         </div>
     );

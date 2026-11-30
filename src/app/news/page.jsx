@@ -1,5 +1,5 @@
-import News from '@/views/News';
+import { redirect } from 'next/navigation';
 
 export default function NewsPage() {
-    return <News />;
+    redirect('/');
 }

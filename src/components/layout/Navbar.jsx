@@ -9,10 +9,10 @@ import { useTranslation } from 'react-i18next';
 
 const navItems = [
     { key: 'nav.home', path: '/' },
-    { key: 'nav.works', path: '/works' },
     { key: 'nav.saidaa', path: '/saidaa' },
+    { key: 'nav.works', path: '/works' },
     { key: 'nav.zeroSaidaa', path: '/zero-saidaa' },
-    { key: 'nav.news', path: '/news' },
+    { key: 'nav.news', path: '/news', disabled: true },
     { key: 'nav.contact', path: '/contact' },
 ];
 
@@ -58,37 +58,50 @@ const Navbar = () => {
             )}
         >
             <div className="container mx-auto flex items-center justify-between py-4">
-                {/* Logo */}
-                <Link
-                    to="/"
-                    className="hover:opacity-80 transition-opacity flex"
-                >
-                    <img
-                        src={isHome ? "/logo-black.png" : "/logo-white.png"}
-                        alt="SAIDAA"
-                        className="h-4"
-                    />
-                </Link>
+                {!isHome && (
+                    <Link
+                        to="/"
+                        className="hover:opacity-80 transition-opacity flex"
+                    >
+                        <img
+                            src="/logo-white.png?v=3"
+                            alt="SAIDAA"
+                            className="h-4"
+                        />
+                    </Link>
+                )}
 
                 {/* Desktop Navigation Container */}
-                <div className="hidden md:flex items-center gap-8">
+                <div className="ml-auto hidden md:flex items-center gap-8">
                     <nav className="flex space-x-8">
-                        {navItems.map((item) => (
-                            <Link
-                                key={item.key}
-                                to={item.path}
-                                className={cn(
-                                    'text-sm font-medium transition-colors hover:text-green-500',
-                                    isHome ? 'text-white' : 'text-foreground',
-                                    location.pathname === item.path && 'font-bold',
-                                    isRenewalMode && 'pointer-events-none cursor-not-allowed opacity-50 hover:text-inherit'
-                                )}
-                                aria-disabled={isRenewalMode}
-                                tabIndex={isRenewalMode ? -1 : 0}
-                            >
-                                {t(item.key)}
-                            </Link>
-                        ))}
+                        {navItems.map((item) => {
+                            const className = cn(
+                                'text-sm font-medium transition-colors',
+                                isHome ? 'text-white' : 'text-foreground',
+                                !item.disabled && 'hover:text-green-500',
+                                location.pathname === item.path && !item.disabled && 'font-bold',
+                                (isRenewalMode || item.disabled) && 'pointer-events-none',
+                                isRenewalMode && 'cursor-not-allowed opacity-50 hover:text-inherit'
+                            );
+                            if (item.disabled) {
+                                return (
+                                    <span key={item.key} className={className} aria-disabled="true">
+                                        {t(item.key)}
+                                    </span>
+                                );
+                            }
+                            return (
+                                <Link
+                                    key={item.key}
+                                    to={item.path}
+                                    className={className}
+                                    aria-disabled={isRenewalMode}
+                                    tabIndex={isRenewalMode ? -1 : 0}
+                                >
+                                    {t(item.key)}
+                                </Link>
+                            );
+                        })}
                     </nav>
 
                     {/* Language Switcher Dropdown */}
@@ -155,26 +168,38 @@ const Navbar = () => {
                         )}
                     >
                         <nav className="flex flex-col p-6 space-y-6">
-                            {navItems.map((item) => (
-                                <Link
-                                    key={item.key}
-                                    to={item.path}
-                                    className={cn(
-                                        'text-2xl font-bold tracking-tighter hover:text-green-500 transition-colors',
-                                        location.pathname === item.path && 'text-green-600',
-                                        isRenewalMode && 'pointer-events-none cursor-not-allowed opacity-50 hover:text-inherit'
-                                    )}
-                                    aria-disabled={isRenewalMode}
-                                    tabIndex={isRenewalMode ? -1 : 0}
-                                    onClick={() => {
-                                        if (!isRenewalMode) {
-                                            setIsOpen(false);
-                                        }
-                                    }}
-                                >
-                                    {t(item.key)}
-                                </Link>
-                            ))}
+                            {navItems.map((item) => {
+                                const className = cn(
+                                    'text-2xl font-bold tracking-tighter transition-colors',
+                                    !item.disabled && 'hover:text-green-500',
+                                    location.pathname === item.path && !item.disabled && 'text-green-600',
+                                    (isRenewalMode || item.disabled) && 'pointer-events-none',
+                                    isRenewalMode && 'cursor-not-allowed opacity-50 hover:text-inherit'
+                                );
+                                if (item.disabled) {
+                                    return (
+                                        <span key={item.key} className={className} aria-disabled="true">
+                                            {t(item.key)}
+                                        </span>
+                                    );
+                                }
+                                return (
+                                    <Link
+                                        key={item.key}
+                                        to={item.path}
+                                        className={className}
+                                        aria-disabled={isRenewalMode}
+                                        tabIndex={isRenewalMode ? -1 : 0}
+                                        onClick={() => {
+                                            if (!isRenewalMode) {
+                                                setIsOpen(false);
+                                            }
+                                        }}
+                                    >
+                                        {t(item.key)}
+                                    </Link>
+                                );
+                            })}
 
                             {/* Mobile Language Switcher - Also using the globe motif */}
                             <div className="pt-4 border-t border-white/10 flex flex-col space-y-4">

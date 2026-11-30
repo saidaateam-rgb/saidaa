@@ -4,10 +4,18 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const images = [
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2053&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=2070&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=2070&auto=format&fit=crop',
+    '/open/home/12.jpg',
+    '/open/home/22.jpg',
+    '/open/home/27.jpg',
+    '/open/home/38.jpg',
+    '/open/home/39.jpg',
+    '/open/home/40.jpg',
+    '/open/home/41.jpg',
+    '/open/home/43.jpg',
+    '/open/home/50.jpg',
+    '/open/home/51.jpg',
+    '/open/home/51b.jpg',
+    '/open/home/52.jpg',
 ];
 
 const Home = () => {
@@ -45,18 +53,16 @@ const Home = () => {
                 initial={{ opacity: 0, x: -50 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 1, delay: 0.3 }}
-                className="absolute left-0 top-0 h-full hidden md:flex items-center z-10"
+                className="pointer-events-none absolute inset-y-0 left-0 z-10 flex items-center justify-center"
+                style={{ width: 'calc(100dvh * 224 / 1024)' }}
             >
-                <h1
-                    className="text-[15vh] lg:text-[25vh] xl:text-[30vh] font-bold tracking-tighter leading-[0.8]"
-                    style={{
-                        writingMode: 'vertical-rl',
-                        textOrientation: 'mixed',
-                        transform: 'rotate(180deg)',
-                        color: 'white',
-                    }}
-                >
-                    SAIDA<span className="text-green-500">A</span>
+                <h1 className="m-0 shrink-0">
+                    <img
+                        src="/logo-black.png?v=2"
+                        alt="SAIDAA"
+                        className="block h-auto max-w-none -rotate-90"
+                        style={{ width: '100dvh' }}
+                    />
                 </h1>
             </motion.div>
         </div>
