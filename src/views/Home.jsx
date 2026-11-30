@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const images = [
     '/open/home/12.jpg',
     '/open/home/22.jpg',
-    '/open/home/26b.jpg',
+    '/open/home/27.jpg',
     '/open/home/38.jpg',
     '/open/home/39.jpg',
     '/open/home/40.jpg',
