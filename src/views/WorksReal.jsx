@@ -10,9 +10,13 @@ const filters = ['전체', '공모', '건축', '실내건축'];
 
 const WorksReal = () => {
     const [filter, setFilter] = useState('전체');
+    const hoverOrder = (work) => {
+        const match = work.hoverImage?.match(/(\d+)\.png$/);
+        return match ? Number(match[1]) : Number.POSITIVE_INFINITY;
+    };
     const visible = (filter === '전체' ? works : works.filter((work) => work.category === filter))
         .slice()
-        .sort((a, b) => Number(Boolean(b.hoverImage)) - Number(Boolean(a.hoverImage)));
+        .sort((a, b) => hoverOrder(a) - hoverOrder(b));
 
     return (
         <div className="container mx-auto pt-4 pb-8">

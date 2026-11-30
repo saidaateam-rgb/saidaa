@@ -494,5 +494,45 @@
     "image": "/open/works/60.jpg",
     "href": null,
     "hoverImage": null
+  },
+  {
+    "id": "w02",
+    "title": "고성군여성회관",
+    "category": "공모",
+    "image": "/works/thumbs/02.jpg",
+    "href": "/works/2",
+    "hoverImage": "/works/hover/02.png"
+  },
+  {
+    "id": "w03",
+    "title": "구립예지어린이집",
+    "category": "공모",
+    "image": "/works/thumbs/03.jpg",
+    "href": "/works/3",
+    "hoverImage": "/works/hover/03.png"
+  },
+  {
+    "id": "w05",
+    "title": "봉산명행정복지센터",
+    "category": "공모",
+    "image": "/works/thumbs/05.jpg",
+    "href": "/works/5",
+    "hoverImage": "/works/hover/05.png"
+  },
+  {
+    "id": "w06",
+    "title": "상일2동주민센터",
+    "category": "건축",
+    "image": "/works/thumbs/06.jpg",
+    "href": "/works/6",
+    "hoverImage": "/works/hover/06.png"
+  },
+  {
+    "id": "w08",
+    "title": "안암어울림센터",
+    "category": "공모",
+    "image": "/works/thumbs/08.jpg",
+    "href": "/works/8",
+    "hoverImage": "/works/hover/08.png"
   }
 ]
