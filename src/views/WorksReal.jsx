@@ -10,7 +10,9 @@ const filters = ['전체', '공모', '건축', '실내건축'];
 
 const WorksReal = () => {
     const [filter, setFilter] = useState('전체');
-    const visible = filter === '전체' ? works : works.filter((work) => work.category === filter);
+    const visible = (filter === '전체' ? works : works.filter((work) => work.category === filter))
+        .slice()
+        .sort((a, b) => Number(Boolean(b.hoverImage)) - Number(Boolean(a.hoverImage)));
 
     return (
         <div className="container mx-auto pt-4 pb-8">
@@ -40,12 +42,15 @@ const WorksReal = () => {
                             transition={{ duration: 0.4 }}
                             className={cn('group', project.href && 'cursor-pointer')}
                         >
-                            <div className="relative aspect-[4/3] overflow-hidden bg-white">
+                            <div className={cn(
+                                'relative aspect-[4/3] overflow-hidden bg-[#000]',
+                                project.hoverImage && 'transition-colors duration-500 group-hover:bg-white'
+                            )}>
                                 <img
                                     src={project.image}
                                     alt={project.title}
                                     className={cn(
-                                        'h-full w-full object-cover',
+                                        'h-full w-full object-contain',
                                         project.hoverImage && 'transition-opacity duration-500 group-hover:opacity-0'
                                     )}
                                 />

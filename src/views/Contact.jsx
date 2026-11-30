@@ -26,7 +26,7 @@ const Contact = () => {
                         <a className="block hover:text-green-600" href="https://saidaa.kr">www.saidaa.kr</a>
                     </div>
                     <p className="mt-6 text-sm leading-relaxed text-muted-foreground">독일 KSP Architekten 한국지사</p>
-                    <img src="/brand/dgnb.png" alt="DGNB" className="mt-8 h-14 w-auto" />
+                    <img src="/brand/dgnb-header.png" alt="Mitglied der DGNB" className="mt-8 h-auto w-64 max-w-full" />
                 </section>
 
                 <section>

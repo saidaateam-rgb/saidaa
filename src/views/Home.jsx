@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const images = [
     '/open/home/12.jpg',
     '/open/home/22.jpg',
-    '/open/home/27.jpg',
+    '/open/home/26b.jpg',
     '/open/home/38.jpg',
     '/open/home/39.jpg',
     '/open/home/40.jpg',
@@ -38,14 +38,13 @@ const Home = () => {
                     animate={{ x: 0 }}
                     exit={{ x: '-100%' }}
                     transition={{ duration: 1, ease: 'easeInOut' }}
-                    className="absolute inset-0 w-full h-full"
+                    className="absolute inset-0 h-full w-full bg-[#000]"
                 >
                     <img
                         src={images[currentIndex]}
                         alt="Architecture"
-                        className="w-full h-full object-cover"
+                        className="h-full w-full object-contain"
                     />
-                    <div className="absolute inset-0 bg-black/20"></div>
                 </motion.div>
             </AnimatePresence>
 
