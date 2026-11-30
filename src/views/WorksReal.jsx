@@ -42,15 +42,12 @@ const WorksReal = () => {
                             transition={{ duration: 0.4 }}
                             className={cn('group', project.href && 'cursor-pointer')}
                         >
-                            <div className={cn(
-                                'relative aspect-[4/3] overflow-hidden bg-[#000]',
-                                project.hoverImage && 'transition-colors duration-500 group-hover:bg-white'
-                            )}>
+                            <div className="relative aspect-[4/3] overflow-hidden bg-white">
                                 <img
                                     src={project.image}
                                     alt={project.title}
                                     className={cn(
-                                        'h-full w-full object-contain',
+                                        'h-full w-full object-cover',
                                         project.hoverImage && 'transition-opacity duration-500 group-hover:opacity-0'
                                     )}
                                 />
