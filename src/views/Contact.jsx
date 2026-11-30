@@ -89,17 +89,9 @@ const InstagramLink = ({ label, handle, href }) => (
 );
 
 const MapPanel = ({ title, image, href }) => (
-    <div>
-        <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-[10px] font-bold uppercase tracking-[0.2em]">{title}</h2>
-            <a className="text-[10px] tracking-wide text-muted-foreground hover:text-green-600" href={href} target="_blank" rel="noreferrer">
-                크게 보기
-            </a>
-        </div>
-        <a href={href} target="_blank" rel="noreferrer" className="block overflow-hidden border border-border">
-            <img src={image} alt={title} className="aspect-[4/3] w-full object-cover object-center" />
-        </a>
-    </div>
+    <a href={href} target="_blank" rel="noreferrer" className="block overflow-hidden border border-border">
+        <img src={image} alt={title} className="aspect-[4/3] w-full object-cover object-center" />
+    </a>
 );
 
 export default Contact;
