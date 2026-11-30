@@ -23,8 +23,7 @@ const Saidaa = () => {
     return (
         <div className="container mx-auto pt-4 pb-24">
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">소개</p>
-            <h1 className="mt-3 text-4xl font-bold tracking-tight md:text-5xl">SAIDAA</h1>
-            <p className="mt-8 max-w-3xl text-base leading-relaxed text-foreground md:text-lg">
+            <p className="mt-6 max-w-3xl text-base leading-relaxed text-foreground md:text-lg">
                 SAIDAA는 건축계획 및 설계 전문회사로 도시, 단지계획 및 건축설계, 인테리어, 에너지 건축물 등 전반적인 디자인 업무에 지속가능성의 대안과 방향을 제시한다.
             </p>
 
