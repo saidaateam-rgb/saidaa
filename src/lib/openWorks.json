@@ -49,7 +49,7 @@
   },
   {
     "id": "07",
-    "title": "대구 달서구 호산동 710 화성전자 주상복합 신축",
+    "title": "00시 00동 화성전자 주상복합 신축",
     "category": "건축",
     "image": "/open/works/07.jpg",
     "href": null,
@@ -65,7 +65,7 @@
   },
   {
     "id": "09",
-    "title": "대전 유성구 도룡동 4-17 주상복합 신축",
+    "title": "00시 00동 주상복합 신축",
     "category": "건축",
     "image": "/open/works/09.jpg",
     "href": null,
@@ -73,7 +73,7 @@
   },
   {
     "id": "10",
-    "title": "성수동 273-34 클라이밍 인테리어",
+    "title": "00시 00동 클라이밍 인테리어",
     "category": "실내건축",
     "image": "/open/works/10.jpg",
     "href": null,
@@ -89,7 +89,7 @@
   },
   {
     "id": "12",
-    "title": "응암동 750-7 근린생활시설 신축",
+    "title": "00시 00동 근린생활시설 신축",
     "category": "건축",
     "image": "/open/works/12.jpg",
     "href": null,
@@ -169,7 +169,7 @@
   },
   {
     "id": "22",
-    "title": "방화동 183-4 리모델링",
+    "title": "00시 00동 리모델링",
     "category": "건축",
     "image": "/open/works/22.jpg",
     "href": null,
@@ -257,7 +257,7 @@
   },
   {
     "id": "32",
-    "title": "장기동 단독주택 설계",
+    "title": "00시 00동 단독주택 설계",
     "category": "건축",
     "image": "/open/works/32.jpg",
     "href": null,
@@ -417,7 +417,7 @@
   },
   {
     "id": "51b",
-    "title": "서계동 코워킹 팩토리 인테리어",
+    "title": "00시 00동 코워킹 팩토리 인테리어",
     "category": "실내건축",
     "image": "/open/works/51b.jpg",
     "href": null,
@@ -522,7 +522,7 @@
   {
     "id": "w06",
     "title": "상일2동주민센터",
-    "category": "건축",
+    "category": "공모",
     "image": "/works/thumbs/06.jpg",
     "href": "/works/6",
     "hoverImage": "/works/hover/06.png"
