@@ -1,33 +1,33 @@
 [
   {
     "id": "r01",
-    "title": "2023 공공건축물",
+    "title": "2023 공공건축물 GR 종사지",
     "category": "그린리모델링",
     "image": "/open/research/01.jpg"
   },
   {
     "id": "r02",
-    "title": "2024 공공건축물",
+    "title": "2024 공공건축물 GR 종사지",
     "category": "그린리모델링",
     "image": "/open/research/02.jpg"
   },
   {
     "id": "r03",
-    "title": "2025 공공건축물",
+    "title": "2025 공공건축물 GR 종사지",
     "category": "그린리모델링",
     "image": "/open/research/03.jpg"
-  },
-  {
-    "id": "r04",
-    "title": "2026 공공건축물 의무화",
-    "category": "그린리모델링",
-    "image": "/open/research/04.jpg"
   },
   {
     "id": "r05",
     "title": "2026 공공건축물",
     "category": "그린리모델링",
     "image": "/open/research/05.jpg"
+  },
+  {
+    "id": "r04",
+    "title": "2026 공공건축물 의무화",
+    "category": "그린리모델링",
+    "image": "/open/research/04.jpg"
   },
   {
     "id": "r06",

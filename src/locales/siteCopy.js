@@ -273,9 +273,9 @@ const worksTitles = {
 
 const researchTitles = {
     ko: {
-        r01: '2023 공공건축물',
-        r02: '2024 공공건축물',
-        r03: '2025 공공건축물',
+        r01: '2023 공공건축물 GR 종사지',
+        r02: '2024 공공건축물 GR 종사지',
+        r03: '2025 공공건축물 GR 종사지',
         r04: '2026 공공건축물 의무화',
         r05: '2026 공공건축물',
         r06: '25년 건물분야 탄소중립달성을 위한 산업발굴 경진대회',
@@ -303,9 +303,9 @@ const researchTitles = {
         r28: '하남시보건소 그린리모델링 건축기획용역',
     },
     en: {
-        r01: 'Public buildings, 2023',
-        r02: 'Public buildings, 2024',
-        r03: 'Public buildings, 2025',
+        r01: 'Public buildings, GR comprehensive support, 2023',
+        r02: 'Public buildings, GR comprehensive support, 2024',
+        r03: 'Public buildings, GR comprehensive support, 2025',
         r04: 'Mandatory public buildings, 2026',
         r05: 'Public buildings, 2026',
         r06: '2025 contest for industries toward carbon neutrality in buildings',
@@ -333,9 +333,9 @@ const researchTitles = {
         r28: 'Hanam public health center, green remodeling briefing',
     },
     de: {
-        r01: 'Öffentliche Gebäude, 2023',
-        r02: 'Öffentliche Gebäude, 2024',
-        r03: 'Öffentliche Gebäude, 2025',
+        r01: 'Öffentliche Gebäude, GR-Gesamtprojektförderung, 2023',
+        r02: 'Öffentliche Gebäude, GR-Gesamtprojektförderung, 2024',
+        r03: 'Öffentliche Gebäude, GR-Gesamtprojektförderung, 2025',
         r04: 'Verpflichtung öffentlicher Gebäude, 2026',
         r05: 'Öffentliche Gebäude, 2026',
         r06: 'Wettbewerb 2025, Industrien für Klimaneutralität im Gebäudebereich',
