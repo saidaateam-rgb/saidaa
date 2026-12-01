@@ -1,5 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import siteCopy from './locales/siteCopy';
 
 i18n
     .use(initReactI18next)
@@ -14,12 +15,12 @@ i18n
             en: {
                 translation: {
                     nav: {
-                        home: 'HOME',
-                        works: 'WORKS',
-                        saidaa: 'SAIDAA',
-                        zeroSaidaa: 'ZERO-SAIDAA',
-                        news: 'NEWS',
-                        contact: 'CONTACT'
+                        home: 'Home',
+                        works: 'Project',
+                        saidaa: 'Saidaa',
+                        zeroSaidaa: 'Zero Saidaa',
+                        news: 'News',
+                        contact: 'Contact'
                     },
                     common: {
                         readMore: 'Read more',
@@ -186,12 +187,12 @@ i18n
             de: {
                 translation: {
                     nav: {
-                        home: 'STARTSEITE',
-                        works: 'ARBEITEN',
-                        saidaa: 'SAIDAA',
-                        zeroSaidaa: 'ZERO-SAIDAA',
-                        news: 'NACHRICHTEN',
-                        contact: 'KONTAKT'
+                        home: 'Start',
+                        works: 'Projekt',
+                        saidaa: 'Saidaa',
+                        zeroSaidaa: 'Zero Saidaa',
+                        news: 'News',
+                        contact: 'Kontakt'
                     },
                     common: {
                         readMore: 'Mehr lesen',
@@ -271,5 +272,9 @@ i18n
             }
         }
     });
+
+for (const lng of ['ko', 'en', 'de']) {
+    i18n.addResourceBundle(lng, 'translation', { site: siteCopy[lng] }, true, true);
+}
 
 export default i18n;

@@ -2,17 +2,19 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import research from '@/lib/researchItems.json';
 
 const tabs = [
-    { id: '전체', label: '전체' },
-    { id: '그린리모델링', label: '그린리모델링(GR)' },
-    { id: '기획 및 연구', label: '기획 및 연구' },
-    { id: '감리', label: '감리', disabled: true },
+    { id: '전체', label: 'tabs.all' },
+    { id: '그린리모델링', label: 'tabs.gr' },
+    { id: '기획 및 연구', label: 'tabs.research' },
+    { id: '감리', label: 'tabs.supervision', disabled: true },
 ];
 
 const ZeroSaidaa = () => {
+    const { t } = useTranslation();
     const [active, setActive] = useState('전체');
     const visible = active === '전체'
         ? research
@@ -40,13 +42,15 @@ const ZeroSaidaa = () => {
                         )}
                         aria-disabled={tab.disabled || undefined}
                     >
-                        {tab.label}
+                        {t(`site.zero.${tab.label}`)}
                     </button>
                 ))}
             </div>
 
             <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
-                {visible.map((item) => (
+                {visible.map((item) => {
+                    const title = t(`site.zero.titles.${item.id}`, { defaultValue: item.title });
+                    return (
                     <motion.div
                         key={item.id}
                         initial={{ opacity: 0, y: 20 }}
@@ -56,15 +60,16 @@ const ZeroSaidaa = () => {
                         <div className="mb-3 bg-white">
                             <img
                                 src={`${item.image}?v=center`}
-                                alt={item.title}
+                                alt={title}
                                 className="h-auto w-full"
                             />
                         </div>
                         <h3 className="text-left text-[11px] font-bold leading-tight tracking-tight md:text-sm">
-                            {item.title}
+                            {title}
                         </h3>
                     </motion.div>
-                ))}
+                    );
+                })}
             </div>
         </div>
     );

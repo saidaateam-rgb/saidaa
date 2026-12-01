@@ -32,6 +32,26 @@ const Navbar = () => {
     const isRenewalMode = false;
 
     useEffect(() => {
+        const titles = {
+            ko: 'SAIDAA | 자연과 사람을 연결하는 건축·연구 스튜디오',
+            en: 'SAIDAA | Architecture and research connecting people and nature',
+            de: 'SAIDAA | Architektur und Forschung, die Mensch und Natur verbinden',
+        };
+        const lng = i18n.language?.substring(0, 2) || 'ko';
+        const apply = () => {
+            document.title = titles[lng] || titles.ko;
+            document.documentElement.lang = lng;
+        };
+        apply();
+        const frame = requestAnimationFrame(apply);
+        const timer = setTimeout(apply, 0);
+        return () => {
+            cancelAnimationFrame(frame);
+            clearTimeout(timer);
+        };
+    }, [i18n.language, location.pathname]);
+
+    useEffect(() => {
         const handleClickOutside = (event) => {
             if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
                 setIsLangOpen(false);
@@ -43,6 +63,7 @@ const Navbar = () => {
 
     const changeLanguage = (lng) => {
         i18n.changeLanguage(lng);
+        document.documentElement.lang = lng;
         setIsLangOpen(false);
     };
 

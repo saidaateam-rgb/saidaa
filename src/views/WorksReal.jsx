@@ -2,13 +2,20 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Link } from '@/lib/routerCompat';
 import { cn } from '@/lib/utils';
 import works from '@/lib/openWorks.json';
 
-const filters = ['전체', '공모', '건축', '실내건축'];
+const filterIds = [
+    { id: '전체', label: 'filters.all' },
+    { id: '공모', label: 'filters.competition' },
+    { id: '건축', label: 'filters.architecture' },
+    { id: '실내건축', label: 'filters.interior' },
+];
 
 const WorksReal = () => {
+    const { t } = useTranslation();
     const [filter, setFilter] = useState('전체');
     const hoverOrder = (work) => {
         const match = work.hoverImage?.match(/(\d+)\.png$/);
@@ -21,24 +28,25 @@ const WorksReal = () => {
     return (
         <div className="container mx-auto pt-4 pb-8">
             <div className="mb-12 flex justify-end gap-6 text-sm tracking-wide">
-                {filters.map((name) => (
+                {filterIds.map((item) => (
                     <button
-                        key={name}
+                        key={item.id}
                         type="button"
-                        onClick={() => setFilter(name)}
+                        onClick={() => setFilter(item.id)}
                         className={cn(
                             'whitespace-nowrap transition-colors hover:text-foreground',
-                            filter === name
+                            filter === item.id
                                 ? 'font-bold text-foreground underline decoration-2 underline-offset-4'
                                 : 'text-muted-foreground'
                         )}
                     >
-                        {name}
+                        {t(`site.works.${item.label}`)}
                     </button>
                 ))}
             </div>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
                 {visible.map((project) => {
+                    const title = t(`site.works.titles.${project.id}`, { defaultValue: project.title });
                     const card = (
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -49,7 +57,7 @@ const WorksReal = () => {
                             <div className="relative aspect-[4/3] overflow-hidden bg-white">
                                 <img
                                     src={project.image}
-                                    alt={project.title}
+                                    alt={title}
                                     className={cn(
                                         'h-full w-full object-cover',
                                         project.hoverImage && 'transition-opacity duration-500 group-hover:opacity-0'
@@ -64,7 +72,7 @@ const WorksReal = () => {
                                 )}
                             </div>
                             <h3 className="mt-1 text-left font-bold text-[11px] leading-tight tracking-tight md:text-sm">
-                                {project.title}
+                                {title}
                             </h3>
                         </motion.div>
                     );
