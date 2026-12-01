@@ -27,7 +27,8 @@
     "id": "r04",
     "title": "2026 공공건축물 의무화",
     "category": "그린리모델링",
-    "image": "/open/research/04.jpg"
+    "image": "/open/research/04.jpg",
+    "hidden": true
   },
   {
     "id": "r06",

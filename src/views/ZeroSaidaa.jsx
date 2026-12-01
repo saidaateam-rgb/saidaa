@@ -16,9 +16,10 @@ const tabs = [
 const ZeroSaidaa = () => {
     const { t } = useTranslation();
     const [active, setActive] = useState('전체');
+    const listed = research.filter((item) => !item.hidden);
     const visible = active === '전체'
-        ? research
-        : research.filter((item) => item.category === active);
+        ? listed
+        : listed.filter((item) => item.category === active);
 
     return (
         <div className="container mx-auto pt-4 pb-8">
